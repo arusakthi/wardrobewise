@@ -1,3 +1,4 @@
+
 package com.wardrobewise.security;
 
 import jakarta.servlet.FilterChain;
@@ -72,7 +73,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                             .setAuthentication(authentication);
                 }
             }
+
         } catch (Exception exception) {
+
+            System.err.println("===== JWT AUTHENTICATION ERROR =====");
+            exception.printStackTrace();
+            System.err.println("====================================");
+
             SecurityContextHolder.clearContext();
         }
 

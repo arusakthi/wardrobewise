@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.util.List;
 
 @Service
 public class ClothingService {
@@ -41,4 +42,40 @@ public class ClothingService {
 
         return clothingRepository.save(clothing);
     }
+
+    public List<Clothing> getAllClothing() {
+        return clothingRepository.findAll();
+    }
+
+    public Clothing getClothingById(Long id) {
+        return clothingRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException(
+                                "Clothing not found with ID: " + id));
+    }
+    public void deleteClothing(Long id) {
+
+    Clothing clothing = clothingRepository.findById(id)
+            .orElseThrow(() ->
+                    new RuntimeException(
+                            "Clothing not found with ID: " + id));
+
+    clothingRepository.delete(clothing);
+    }
+    public Clothing updateClothing(Long id, AddClothingRequest request) {
+
+    Clothing clothing = clothingRepository.findById(id)
+            .orElseThrow(() ->
+                    new RuntimeException(
+                            "Clothing not found with ID: " + id));
+
+    clothing.setName(request.getName());
+    clothing.setCategory(request.getCategory());
+    clothing.setColor(request.getColor());
+    clothing.setOccasion(request.getOccasion());
+    clothing.setSeason(request.getSeason());
+
+    return clothingRepository.save(clothing);
+}
+
 }
